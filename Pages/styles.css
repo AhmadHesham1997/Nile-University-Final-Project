@@ -1,0 +1,531 @@
+:root {
+  color-scheme: light;
+  --accent: #ffb400;
+  --ink: #2b2b2b;
+  --muted: #767676;
+  --surface: #ffffff;
+  --canvas: #f0f0f6;
+  --field: #f0f0f6;
+  --content-width: 970px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: center;
+  column-gap: 48px;
+  width: min(var(--content-width), calc(100% - 48px));
+  min-height: 360px;
+  margin: 60px auto 0;
+  padding: 48px 56px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+#home h1,
+#home h2,
+main section > h2,
+article h3,
+aside h2,
+aside h3 {
+  margin-top: 0;
+}
+
+#home h1 {
+  grid-column: 1;
+  grid-row: 1;
+  margin-bottom: 0;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#home h2 {
+  grid-column: 1;
+  grid-row: 2;
+  margin-bottom: 18px;
+  font-size: clamp(27px, 3.5vw, 40px);
+  line-height: 1.2;
+}
+
+#home h2::first-line {
+  color: var(--accent);
+}
+
+#home p {
+  grid-column: 1;
+  grid-row: 3;
+  max-width: 500px;
+  margin: 0 0 26px;
+  color: var(--muted);
+}
+
+#home > a,
+form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+#home > a {
+  grid-column: 1;
+  grid-row: 4;
+  justify-self: start;
+}
+
+#home > a:hover,
+form button:hover {
+  background: #f2a900;
+  transform: translateY(-2px);
+}
+
+#home > img {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 300px);
+  max-height: 320px;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+main {
+  width: min(var(--content-width), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+main section {
+  margin-top: 70px;
+}
+
+main section > h2 {
+  margin-bottom: 12px;
+  font-size: 32px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+#services > p,
+#portfolio > p {
+  max-width: 480px;
+  margin: 0 auto 36px;
+  color: var(--muted);
+  text-align: center;
+}
+
+#services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#services > h2,
+#services > p,
+#portfolio > h2,
+#portfolio > p {
+  grid-column: 1 / -1;
+}
+
+#services article {
+  display: flex;
+  min-height: 210px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 22px;
+  background: var(--surface);
+  text-align: center;
+}
+
+#services article img {
+  width: auto;
+  height: 68px;
+  margin-bottom: 18px;
+  object-fit: contain;
+}
+
+#services article h3 {
+  margin-bottom: 6px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+#services article p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#services article:last-child {
+  justify-content: center;
+}
+
+#services article:last-child h3 {
+  margin-bottom: 10px;
+}
+
+#services article:last-child p {
+  margin-bottom: 12px;
+}
+
+#services article:last-child a {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+#services article:last-child a:hover {
+  color: var(--ink);
+}
+
+#portfolio > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#portfolio > div a {
+  display: block;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+#portfolio > div img {
+  width: 100%;
+  aspect-ratio: 1 / 0.82;
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+#portfolio > div a:hover img {
+  transform: scale(1.04);
+}
+
+#contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+#contact > h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+#contact form,
+#contact aside {
+  min-width: 0;
+  padding: 28px;
+  background: var(--surface);
+}
+
+#contact form p {
+  margin: 0 0 18px;
+}
+
+#contact form label {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+#contact input,
+#contact textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+}
+
+#contact textarea {
+  min-height: 145px;
+  resize: vertical;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+#contact form button {
+  cursor: pointer;
+}
+
+#contact aside h2 {
+  margin-bottom: 22px;
+  font-size: 22px;
+}
+
+#contact aside h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+#contact aside p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#contact aside p img {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  object-fit: contain;
+}
+
+#contact aside h3:not(:first-of-type) {
+  margin-top: 24px;
+}
+
+main section[aria-label="Partner logos"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 28px;
+  padding: 0 24px;
+}
+
+main section[aria-label="Partner logos"] h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+main section[aria-label="Partner logos"] img {
+  width: min(100%, 140px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+footer {
+  margin-top: 60px;
+  padding: 18px 24px;
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  #home {
+    column-gap: 24px;
+    min-height: 310px;
+    margin-top: 24px;
+    padding: 36px;
+  }
+
+  #home > img {
+    width: min(100%, 260px);
+  }
+
+  main section {
+    margin-top: 54px;
+  }
+
+  #services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #portfolio > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #contact {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+    gap: 16px;
+  }
+
+  #contact form,
+  #contact aside {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 14px;
+  }
+
+  #home,
+  main {
+    width: calc(100% - 32px);
+  }
+
+  #home {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    align-items: start;
+    row-gap: 0;
+    margin-top: 16px;
+    padding: 28px 24px 0;
+  }
+
+  #home h1 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #home h2 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  #home p {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  #home > a {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  #home > img {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    width: min(72%, 250px);
+    max-height: 230px;
+  }
+
+  #home h1 {
+    font-size: 32px;
+  }
+
+  #home h2 {
+    margin-bottom: 12px;
+    font-size: 28px;
+  }
+
+  #home p {
+    margin-bottom: 20px;
+  }
+
+  main section {
+    margin-top: 44px;
+  }
+
+  main section > h2 {
+    font-size: 27px;
+  }
+
+  #services {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #services article {
+    min-height: 185px;
+  }
+
+  #portfolio > div {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #portfolio > div img {
+    aspect-ratio: 1 / 0.72;
+  }
+
+  #contact {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #contact > h2 {
+    grid-column: auto;
+  }
+
+  main section[aria-label="Partner logos"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 0 12px;
+  }
+
+  main section[aria-label="Partner logos"] h2 {
+    grid-column: 1 / -1;
+  }
+
+  main section[aria-label="Partner logos"] img {
+    width: min(100%, 120px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
